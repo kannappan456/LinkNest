@@ -1,0 +1,40 @@
+# Dependencies
+node_modules/
+frontend/node_modules/
+backend/node_modules/
+
+# Environment variables (keep the .example templates)
+.env
+.env.*
+!.env.example
+.env.local
+.env.production
+.env.production.local
+
+# Build outputs
+frontend/dist/
+dist/
+build/
+*.tsbuildinfo
+
+# Local database & temporary files
+data/db/
+*.sqlite
+*.db
+*.tmp
+*.bak
+
+# Logs & coverage
+*.log
+npm-debug.log*
+coverage/
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Local tooling artifacts
+qr-smoke.png
+qr-svg-smoke.svg
