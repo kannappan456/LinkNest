@@ -1,212 +1,268 @@
 # LinkNest — Smart Link Management & URL Shortening Platform
 
-**LinkNest** is a full-stack web application built with React, Node.js, Express, and MongoDB that combines **LinkVault** (bookmark & collection management) and **ShortLink** (URL shortening, custom aliases, redirection, and click analytics) in one clean, responsive SaaS-style workspace.
+\<p align="center">
+&#x20; \<strong>One workspace for saving, organising, shortening and tracking links.\</strong>
+\</p>
+
+\<p align="center">
+&#x20; \<a href="[https://linknest-frontend.onrender.com](https://linknest-frontend.onrender.com)">Live Application\</a> ·
+&#x20; \<a href="[https://linknest-backend-ccnk.onrender.com/api/health](https://linknest-backend-ccnk.onrender.com/api/health)">Backend Health\</a> ·
+&#x20; \<a href="[https://github.com/kannappan456/LinkNest](https://github.com/kannappan456/LinkNest)">GitHub Repository\</a>
+\</p>
 
 ---
 
-## Problem Statement
+## Overview
 
-Students, developers, and researchers constantly save useful articles, documentation, and study resources across messy browser bookmarks while separately using third-party tools to shorten and track shared URLs. Switching between disconnected tools leads to lost resources, poor organisation, and no unified visibility into link engagement.
+LinkNest is a full-stack web application that combines two useful tools into one platform:
 
-## Objectives
+- **LinkVault:** Save, organise, categorise and manage bookmarks and web resources.
+- **ShortLink:** Create shortened URLs, customise aliases, manage redirects and analyse click activity.
 
-1. Provide a single, secure platform to save, categorise, tag, search, and organise web links into collections.
-2. Enable fast URL shortening with optional custom aliases and instant HTTP 302 redirection.
-3. Track real click activity and display daily click trends and link performance in a clean analytics dashboard.
-4. Enforce strict user authentication and data isolation so each user only accesses their own data.
+Instead of switching between separate bookmarking and URL-shortening services, LinkNest provides a unified workspace with authentication, collections, sharing, QR codes and advanced analytics.
 
----
+## Live Deployment
 
-## Main Features
+| Component | Platform           | URL                                                                                      |
+| --------- | ------------------ | ---------------------------------------------------------------------------------------- |
+| Frontend  | Render Static Site | [https://linknest-frontend.onrender.com](https://linknest-frontend.onrender.com)         |
+| Backend   | Render Web Service | [https://linknest-backend-ccnk.onrender.com](https://linknest-backend-ccnk.onrender.com) |
+| Database  | MongoDB Atlas      | Cloud database                                                                           |
 
-### 1. User Authentication & Security
-- User registration and login with `bcryptjs` password hashing.
-- Stateless JWT authentication protecting all private API routes and frontend pages.
-- Strict ownership checks on every link, collection, and short URL.
+## Key Features
 
-### 2. LinkVault (Link Management)
-- Save, edit, and delete website links with `http://` / `https://` validation.
-- Organise links with categories, comma-separated tags, and custom collections.
-- Search by title or URL, filter by category/tag/collection, sort by newest/oldest, and toggle favourites.
-- Safe collection deletion (unlinks saved links instead of deleting them).
+### 1. Authentication & User Management
 
-### 3. ShortLink (URL Shortening & Redirection)
-- Generate unique, URL-safe 7-character Base62 short codes using `crypto.randomBytes`.
-- Optional custom aliases (3–30 characters) with duplicate rejection.
-- Public `GET /:shortCode` redirection endpoint (HTTP 302) with active/inactive toggle and open-redirect protection.
+- User registration and login.
+- Secure password hashing using bcrypt.
+- JWT-based authentication.
+- Protected application routes and API endpoints.
+- User profile management.
+- Password change functionality.
+- User-specific data isolation.
 
-### 4. Click Analytics & Dashboard
-- Real-time MongoDB-backed dashboard statistics (Saved Links, Collections, Shortened URLs, Total Clicks).
-- Analytics page with a responsive 7-day **Clicks Per Day** chart (Recharts), **Most-Clicked URLs**, **Recent Click Activity**, and **Individual Link Performance** table.
+### 2. LinkVault — Bookmark Management
 
----
+- Save, edit and delete bookmarks.
+- Organise links into custom collections.
+- Categories, tags and favourites.
+- Search, filtering and sorting.
+- Collection management.
+- Collection cover image uploads.
+- Share collections with other users.
+- Manage sharing permissions and revoke access.
+
+### 3. ShortLink — URL Shortening
+
+- Generate unique shortened URLs.
+- Create custom aliases.
+- Edit and delete shortened URLs.
+- Enable or disable short links.
+- Pause and resume links.
+- Optional expiration dates.
+- Password-protected short links.
+- Maximum-click restrictions.
+- Automatic HTTP 302 redirection.
+
+### 4. QR Code Studio
+
+- Generate QR codes for shortened URLs.
+- Live QR code preview.
+- Custom colours and styling.
+- Square, rounded and dot patterns.
+- Optional centre logo.
+- Contrast and logo-size warnings.
+- Download QR codes in PNG and SVG formats.
+
+### 5. Advanced Analytics
+
+- Dashboard statistics and performance summaries.
+- Date presets and custom date ranges.
+- Daily, weekday and hourly click trends.
+- Analytics comparisons.
+- Device, browser and operating-system breakdowns.
+- Traffic source breakdowns.
+- QR, direct and unknown traffic classification.
+- Individual short-link analytics.
+- Most-clicked links and recent activity.
+- CSV and PDF analytics exports.
+
+Analytics use stored click records. The application avoids storing raw IP addresses, visitor identities and geographic visitor information.
+
+### 6. Data Export & Sharing
+
+- Export link information.
+- Excel and PDF exports.
+- CSV analytics exports.
+- Share shortened URLs.
+- Share collections with other users.
 
 ## Technology Stack
 
-- **Frontend:** React 18, Vite, JavaScript, CSS, React Router, Lucide React, Recharts
-- **Backend:** Node.js, Express.js, JavaScript
-- **Database:** MongoDB, Mongoose
-- **Authentication & Security:** JSON Web Tokens (`jsonwebtoken`), `bcryptjs`, CORS
+| Layer              | Technologies                         |
+| ------------------ | ------------------------------------ |
+| Frontend           | React 19, Vite, JavaScript, CSS      |
+| UI & Visualisation | Lucide React, Recharts               |
+| Backend            | Node.js, Express.js                  |
+| Database           | MongoDB, Mongoose                    |
+| Authentication     | JSON Web Tokens, bcrypt              |
+| File Storage       | MongoDB GridFS                       |
+| Testing            | Backend and frontend automated tests |
+| Deployment         | Render                               |
+| Database Hosting   | MongoDB Atlas                        |
+| Version Control    | Git and GitHub                       |
 
----
+## System Architecture
 
-## System Architecture (College Expo Overview)
-
-LinkNest follows a classic **3-tier client–server–database architecture**:
+LinkNest follows a three-tier client-server-database architecture.
 
 ```text
-+-------------------+       HTTPS / JSON (JWT)       +-------------------------+       Mongoose ODM       +-------------------+
-|   React + Vite    |  <-------------------------->  |  Node.js + Express API  |  <-------------------->  |     MongoDB       |
-|  (Frontend UI)    |                                |  (Auth, CRUD, Redirect) |                          |   (Collections)   |
-+-------------------+                                +-------------------------+                          +-------------------+
++--------------------------+
+|      Presentation Tier   |
+|                          |
+|       React + Vite       |
+|       Frontend UI        |
++------------+-------------+
+             |
+             | HTTPS / JSON
+             | JWT Authentication
+             |
++------------v-------------+
+|     Application Tier     |
+|                          |
+|      Node.js + Express   |
+|                          |
+| Authentication           |
+| Link Management          |
+| Collections              |
+| URL Shortening           |
+| Redirection              |
+| Analytics                |
++------------+-------------+
+             |
+             | Mongoose ODM
+             |
++------------v-------------+
+|        Data Tier         |
+|                          |
+|       MongoDB Atlas      |
+|                          |
+| Users                    |
+| Links                    |
+| Collections              |
+| Short URLs               |
+| Click Records            |
+| GridFS Files             |
++--------------------------+
 ```
 
-1. **Presentation Tier (`frontend/`):** A single-page React application bundled with Vite. Protected routes check authentication via `AuthContext`, while `services/api.js` attaches the JWT `Bearer` token to API requests.
-2. **Application Tier (`backend/`):** An Express REST API organised into `routes/`, `controllers/`, `middleware/`, `models/`, and `utils/`. Private endpoints pass through `protect` (`authMiddleware.js`) to verify the JWT and attach `req.user`. The public `GET /:shortCode` route records a `Click` event, increments `totalClicks`, and issues an HTTP `302` redirect.
-3. **Data Tier (`MongoDB`):** Mongoose schemas enforce field validation, password hashing hooks, and unique indexes (`User.email`, `ShortUrl.shortCode`).
+### Architecture Description
 
----
+**Presentation Tier — Frontend**
 
-## Folder Structure
+The React application provides the user interface, authentication screens, dashboard, link management, collections, QR code studio and analytics.
+
+**Application Tier — Backend**
+
+The Express API handles authentication, business logic, CRUD operations, URL shortening, redirects, sharing and analytics.
+
+**Data Tier — Database**
+
+MongoDB stores user accounts, saved links, collections, shortened URLs and click records. GridFS is used for collection cover images.
+
+## Project Structure
 
 ```text
 LinkNest/
-  backend/
-    config/
-      db.js                    # MongoDB connection (MONGODB_URI / MONGO_URI)
-    controllers/
-      analyticsController.js   # Clicks per day & summary aggregations
-      authController.js        # Register, login, /me
-      collectionController.js  # Collections CRUD + link counts
-      healthController.js      # API & DB health status
-      linkController.js        # LinkVault CRUD, search, filter, favourites
-      redirectController.js    # Public /:shortCode HTTP 302 redirect & click tracking
-      shortUrlController.js    # ShortLink CRUD & custom alias handling
-    middleware/
-      authMiddleware.js        # JWT verification middleware (protect)
-      errorMiddleware.js       # Centralised 404 & error handler
-    models/
-      Click.js
-      Collection.js
-      Link.js
-      ShortUrl.js
-      User.js
-    routes/
-      analyticsRoutes.js
-      authRoutes.js
-      collectionRoutes.js
-      healthRoutes.js
-      linkRoutes.js
-      shortUrlRoutes.js
-    utils/
-      asyncHandler.js
-      generateToken.js
-      shortCodeGenerator.js
-      validators.js
-    .env.example
-    package.json
-    server.js
-
-  frontend/
-    src/
-      components/              # Button, Card, ConfirmDialog, LinkCard, LinkFormModal, Modal, ProtectedRoute, Sidebar, StatCard, StatusBadge
-      context/
-        AuthContext.jsx
-      hooks/
-        useApiHealth.js
-        useAuth.js
-      layouts/
-        AuthLayout.jsx
-        DashboardLayout.jsx
-      pages/
-        AnalyticsPage.jsx
-        CollectionsPage.jsx
-        DashboardPage.jsx
-        FavouritesPage.jsx
-        LoginPage.jsx
-        MyLinksPage.jsx
-        MyShortLinksPage.jsx
-        RegisterPage.jsx
-        ShortenUrlPage.jsx
-      services/
-        api.js
-      styles/
-        global.css
-      App.jsx
-      main.jsx
-    .env.example
-    index.html
-    package.json
-    vite.config.js
-
-  .gitignore
-  README.md
+│
+├── backend/
+│   ├── config/
+│   ├── controllers/
+│   ├── middleware/
+│   ├── models/
+│   ├── routes/
+│   ├── utils/
+│   ├── tests/
+│   ├── .env.example
+│   ├── package.json
+│   └── server.js
+│
+├── frontend/
+│   ├── public/
+│   ├── src/
+│   │   ├── components/
+│   │   ├── context/
+│   │   ├── hooks/
+│   │   ├── layouts/
+│   │   ├── pages/
+│   │   ├── services/
+│   │   └── styles/
+│   ├── .env.example
+│   ├── package.json
+│   └── vite.config.js
+│
+├── .gitignore
+└── README.md
 ```
-
----
 
 ## Database Models
 
-| Model | Key Fields | Purpose |
-| :--- | :--- | :--- |
-| **User** | `name`, `email` (unique), `password` (hashed, `select: false`) | Stores user accounts |
-| **Collection** | `userId`, `name`, `description` | Organises saved links into folders |
-| **Link** | `userId`, `title`, `originalUrl`, `description`, `category`, `tags[]`, `collectionId`, `isFavourite` | Stores LinkVault bookmarks |
-| **ShortUrl** | `userId`, `originalUrl`, `shortCode` (unique index), `customAlias`, `title`, `totalClicks`, `isActive` | Stores shortened URLs |
-| **Click** | `shortUrlId`, `userId`, `clickedAt`, `referrer` | Tracks individual redirect events |
+| Model      | Purpose                                            |
+| ---------- | -------------------------------------------------- |
+| User       | Stores user account and authentication information |
+| Link       | Stores saved bookmarks and their metadata          |
+| Collection | Organises bookmarks and sharing information        |
+| ShortUrl   | Stores shortened URLs and configuration            |
+| Click      | Stores click activity for analytics                |
 
----
+## API Overview
 
-## API Endpoint Overview
+All API routes use the `/api` prefix unless otherwise specified.
 
-### Health
-- `GET /api/health` — Returns API status and MongoDB connection state
+| Method | Endpoint             | Purpose                       |
+| ------ | -------------------- | ----------------------------- |
+| GET    | `/api/health`        | Backend and database health   |
+| POST   | `/api/auth/register` | Register a user               |
+| POST   | `/api/auth/login`    | Authenticate a user           |
+| GET    | `/api/auth/me`       | Get authenticated user        |
+| GET    | `/api/links`         | Retrieve saved links          |
+| POST   | `/api/links`         | Create a saved link           |
+| PUT    | `/api/links/:id`     | Update a saved link           |
+| DELETE | `/api/links/:id`     | Delete a saved link           |
+| GET    | `/api/collections`   | Retrieve collections          |
+| POST   | `/api/collections`   | Create a collection           |
+| GET    | `/api/shorturls`     | Retrieve shortened URLs       |
+| POST   | `/api/shorturls`     | Create a shortened URL        |
+| GET    | `/api/analytics`     | Retrieve analytics            |
+| GET    | `/:shortCode`        | Public short-link redirection |
 
-### Authentication
-- `POST /api/auth/register` — Register a new user
-- `POST /api/auth/login` — Log in and receive a JWT
-- `GET /api/auth/me` — Get current user profile *(Protected)*
+Additional endpoints support profile management, collection sharing, QR-related data, exports, click analytics and short-link controls.
 
-### Links (LinkVault — *Protected*)
-- `POST /api/links` — Create a saved link
-- `GET /api/links` — List links (`search`, `category`, `tag`, `collectionId`, `favourite`, `sort`)
-- `GET /api/links/:id` — Get a single link
-- `PUT /api/links/:id` — Update a link
-- `DELETE /api/links/:id` — Delete a link
-- `PATCH /api/links/:id/favourite` — Toggle favourite status
-
-### Collections (*Protected*)
-- `POST /api/collections` — Create a collection
-- `GET /api/collections` — List collections with `linkCount`
-- `PUT /api/collections/:id` — Rename/update a collection
-- `DELETE /api/collections/:id` — Safely delete a collection (keeps links intact)
-
-### Short URLs & Analytics (*Protected*)
-- `POST /api/shorturls` — Shorten a URL (random code or custom alias)
-- `GET /api/shorturls` — List user's short URLs (`search`, `sort`)
-- `GET /api/shorturls/:id` — Get short URL details + recent clicks
-- `PUT /api/shorturls/:id` — Edit `originalUrl`, `title`, or `isActive`
-- `DELETE /api/shorturls/:id` — Delete short URL and its click history
-- `GET /api/analytics` — Get click summary, 7-day chart data, most-clicked URLs, and recent activity
-
-### Public Redirection
-- `GET /:shortCode` — Records a click, increments `totalClicks`, and redirects (`302`)
-
----
-
-## Installation & Environment Setup
+## Local Installation & Setup
 
 ### Prerequisites
-- Node.js (v18+ recommended)
-- MongoDB (local MongoDB Community Server or MongoDB Atlas)
 
-### 1. Backend Setup
+- Node.js and npm.
+- MongoDB Community Server or MongoDB Atlas.
+- Git.
+- Visual Studio Code (recommended).
+
+### 1. Clone the Repository
+
+```bash
+git clone https://github.com/kannappan456/LinkNest.git
+cd LinkNest
+```
+
+### 2. Backend Setup
+
 ```bash
 cd backend
 npm install
-cp .env.example .env
 ```
-Update `backend/.env`:
+
+Create a `.env` file inside the `backend` directory.
+
 ```env
 PORT=5000
 NODE_ENV=development
@@ -217,76 +273,122 @@ CLIENT_URL=http://localhost:5173
 BASE_URL=http://localhost:5000
 ```
 
-### 2. Frontend Setup
+Start the backend:
+
+```bash
+npm run dev
+```
+
+### 3. Frontend Setup
+
+Open a second terminal:
+
 ```bash
 cd frontend
 npm install
-cp .env.example .env
 ```
-Update `frontend/.env`:
+
+Create a `.env` file inside the `frontend` directory.
+
 ```env
 VITE_API_URL=http://localhost:5000/api
 ```
 
----
+Start the frontend:
 
-## Running the Application
+```bash
+npm run dev
+```
 
-**Terminal 1 — Backend:**
+Open the application:
+
+```text
+http://localhost:5173
+```
+
+## Testing
+
+The project includes automated backend and frontend tests.
+
+Run backend tests:
+
 ```bash
 cd backend
-npm run dev
+npm test
 ```
 
-**Terminal 2 — Frontend:**
+Run frontend tests:
+
 ```bash
 cd frontend
-npm run dev
+npm test
 ```
 
-Open `http://localhost:5173` in your browser.
+Build the frontend for production:
 
----
+```bash
+cd frontend
+npm run build
+```
 
-## Testing Instructions
+## Production Deployment
 
-1. Start MongoDB and both backend/frontend servers.
-2. Verify backend health at `http://localhost:5000/api/health`.
-3. Register a new account at `http://localhost:5173/register`.
-4. Test saving, editing, searching, filtering, and favouriting links in **My Links** and **Collections**.
-5. Test shortening a URL with and without a custom alias in **Shorten URL**.
-6. Open the generated short URL in an incognito browser window to confirm unauthenticated `302` redirection and live click updates in **Analytics**.
-7. Build the frontend for production:
-   ```bash
-   cd frontend
-   npm run build
-   ```
+LinkNest is deployed using Render and MongoDB Atlas.
 
----
+### Backend Deployment
 
-## Deployment Instructions
+- Platform: Render Web Service.
+- Root Directory: `backend`.
+- Build Command: `npm install`.
+- Start Command: `npm start`.
 
-### Backend (Render / Railway / VPS)
-1. Set `NODE_ENV=production`, `PORT`, `MONGODB_URI` (MongoDB Atlas connection string), `JWT_SECRET`, `CLIENT_URL` (your deployed frontend URL), and `BASE_URL` (your deployed backend URL).
-2. Run `npm start` (`node server.js`).
+Backend environment variables:
 
-### Frontend (Vercel / Netlify)
-1. Set `VITE_API_URL` to your deployed backend API URL (e.g., `https://your-backend.onrender.com/api`).
-2. Build command: `npm run build` | Output directory: `dist`.
+```env
+NODE_ENV=production
+MONGODB_URI=your_mongodb_atlas_connection_string
+JWT_SECRET=your_production_secret
+JWT_EXPIRES_IN=7d
+CLIENT_URL=https://linknest-frontend.onrender.com
+BASE_URL=https://linknest-backend-ccnk.onrender.com
+```
 
----
+Render automatically provides the production port.
 
-## Screenshots
+### Frontend Deployment
 
-- *Dashboard:* `[Placeholder — Add screenshot of Dashboard showing live stats and health status]`
-- *My Links & Collections:* `[Placeholder — Add screenshot of LinkVault cards, search, and filters]`
-- *Shorten URL & Analytics:* `[Placeholder — Add screenshot of ShortLink generator and Recharts Clicks Per Day chart]`
+- Platform: Render Static Site.
+- Root Directory: `frontend`.
+- Build Command: `npm install && npm run build`.
+- Publish Directory: `dist`.
 
----
+Frontend environment variable:
+
+```env
+VITE_API_URL=https://linknest-backend-ccnk.onrender.com/api
+```
+
+The frontend communicates with the deployed backend through this API URL.
+
+**Security:** Never commit real `.env` files, database passwords, JWT secrets or other credentials to GitHub. Use Render environment variables for production configuration.
 
 ## Future Enhancements
 
-- QR code generation for shortened URLs
-- Expiring short links (time-based or click-limit)
-- Bulk bookmark import/export (HTML/JSON)
-- Dark mode theme toggle
+- Additional analytics and reporting capabilities.
+- Further UI and accessibility improvements.
+- Additional sharing and collaboration features.
+- Performance and scalability improvements.
+
+## Project Information
+
+**Project Name:** LinkNest — Smart Link Management & URL Shortening Platform
+
+**Repository:** [kannappan456/LinkNest](https://github.com/kannappan456/LinkNest)
+
+**Live Application:** [Open LinkNest](https://linknest-frontend.onrender.com)
+
+**Backend:** [LinkNest API](https://linknest-backend-ccnk.onrender.com)
+
+---
+
+\<p align="center">   Built with React, Node.js, Express and MongoDB. \</p>
