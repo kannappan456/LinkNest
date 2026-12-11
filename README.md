@@ -1,14 +1,14 @@
 # LinkNest — Smart Link Management & URL Shortening Platform
 
-\<p align="center">
-&#x20; \<strong>One workspace for saving, organising, shortening and tracking links.\</strong>
-\</p>
+<p align="center">
+  <strong>One workspace for saving, organising, shortening and tracking links.</strong>
+</p>
 
-\<p align="center">
-&#x20; \<a href="[https://linknest-frontend.onrender.com](https://linknest-frontend.onrender.com)">Live Application\</a> ·
-&#x20; \<a href="[https://linknest-backend-ccnk.onrender.com/api/health](https://linknest-backend-ccnk.onrender.com/api/health)">Backend Health\</a> ·
-&#x20; \<a href="[https://github.com/kannappan456/LinkNest](https://github.com/kannappan456/LinkNest)">GitHub Repository\</a>
-\</p>
+<p align="center">
+  <a href="https://linknest-frontend.onrender.com">Live Application</a> ·
+  <a href="https://linknest-backend-ccnk.onrender.com/api/health">Backend Health</a> ·
+  <a href="https://github.com/kannappan456/LinkNest">GitHub Repository</a>
+</p>
 
 ---
 
@@ -391,4 +391,6 @@ The frontend communicates with the deployed backend through this API URL.
 
 ---
 
-\<p align="center">   Built with React, Node.js, Express and MongoDB. \</p>
+<p align="center">
+  Built with React, Node.js, Express and MongoDB.
+</p>
